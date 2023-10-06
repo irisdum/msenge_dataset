@@ -26,26 +26,24 @@ def split_msenge(config: DictConfig):
     my_logger.debug(f" sum {len(all_df_info)} ")
     seed = 1
     train_df = all_df_info.sample(frac=0.6, random_state=seed)
-    count_train = show_count(train_df, "train_msenge_count.pdf")
+
     res_train_df = all_df_info.drop(index=train_df.index, axis=0)
-    my_logger.info(
-        " all {} train {} rest {}".format(
-            len(all_df_info), len(train_df.index), len(res_train_df)
-        )
-    )
+    my_logger.info(" all {} train {} rest {}".format(len(all_df_info),
+                                                     len(train_df.index),
+                                                     len(res_train_df)))
     val_df = res_train_df.sample(frac=0.4, random_state=seed)
-    count_val = show_count(val_df, "val_msenge_count.pdf")
+
     test_df = res_train_df.drop(index=val_df.index, axis=0)
+    count_val = show_count(val_df, "val_msenge_count.pdf")
     count_test = show_count(test_df, "test_msenge_count.pdf")
+    count_train = show_count(train_df, "train_msenge_count.pdf")
     print(f"train {count_train.sort_values()}")
     print(f"val {count_val.sort_values()}")
     print(f"test {count_test.sort_values()}")
-    torch.save(
-        train_df, Path(config.output_dir).joinpath("msenge_train_count.pt")
-    )
-    torch.save(
-        test_df, Path(config.output_dir).joinpath("msenge_test_count.pt")
-    )
+    torch.save(train_df,
+               Path(config.output_dir).joinpath("msenge_train_count.pt"))
+    torch.save(test_df,
+               Path(config.output_dir).joinpath("msenge_test_count.pt"))
     torch.save(val_df, Path(config.output_dir).joinpath("msenge_val_count.pt"))
 
 

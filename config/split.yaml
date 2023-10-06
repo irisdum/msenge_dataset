@@ -1,5 +1,12 @@
-dataset_path: /home/ad/dumeuri/DeepChange/MSENGE/
-list_area:
-year:
-label_dir:
+dataset_path: /home/ad/dumeuri/DeepChange/MSenge/dataset_v2/s2
+list_area: ["31UEQ","31UFP","31UFR", "31UGP", "32ULU"]
+year: 2020
+label_dir: /home/ad/dumeuri/DeepChange/MSenge/dataset_v2/ground_reference
 output_dir: /home/ad/dumeuri/results/MsenGE/
+sats: S2
+
+
+hydra:
+  output_subdir: null
+  run:
+    dir: .

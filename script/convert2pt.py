@@ -4,6 +4,7 @@ from ast import literal_eval
 import dask
 import hydra
 import pandas as pd
+import torch
 from omegaconf import DictConfig
 
 from msenge.convert import save_sits_msenge_label
@@ -17,9 +18,8 @@ def convert_msenge_dataset(config: DictConfig):
     my_logger.debug(config)
     # step 1 load the dataset
     if config.path_dataframe is not None:
-        df_msenge = pd.read_csv(
-            config.path_dataframe, converters={"path": literal_eval}
-        )
+        df_msenge = torch.load(config.path_dataframe)
+
     else:
         df_msenge = load_dataset(
             dataset_path=config.dataset_path,
@@ -28,6 +28,9 @@ def convert_msenge_dataset(config: DictConfig):
             sats=config.sats,
             label_dir=config.label_dir,
         )
+    print(df_msenge.columns)
+    print(df_msenge.index)
+    df_msenge = df_msenge.reset_index()
     my_logger.debug(f"{df_msenge.head}")
     assert len(df_msenge) > 0, "Dataset empty, no file found at "
     # step 2 convert all images in the dataset and save them as pt tensor
@@ -41,8 +44,7 @@ def convert_msenge_dataset(config: DictConfig):
                     df_msenge,
                     config.exit_dir,
                     return_label_path=True,
-                )
-            )
+                ))
         ]
     with dask.config.set(scheduler="processes"):
         dask.compute(l_path_sits)

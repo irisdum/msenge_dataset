@@ -1,8 +1,8 @@
-dataset_path:
-list_area:
-year:
-sats:
-label_dir:
-path_df:
-exit_dir:
-s2_bands:
+dataset_path: /home/ad/dumeuri/DeepChange/MSenge/dataset_v2/s2
+list_area: ["31UEQ","31UFP","31UFR", "31UGP", "32ULU"]
+year: 2020
+sats: S2
+label_dir: /home/ad/dumeuri/DeepChange/MSenge/dataset_v2/ground_reference
+path_dataframe: /home/ad/dumeuri/results/MsenGE/msenge_train_count.pt
+exit_dir: /home/ad/dumeuri/DeepChange/MSenge/PT_FORMAT/train
+s2_bands: null
